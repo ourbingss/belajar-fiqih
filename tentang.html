@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang | E-FIQIH</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #176b52;
+    --primary-dark: #10513e;
+    --light: #f4f8f5;
+    --text: #24352e;
+    --muted: #718078;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* NAVBAR */
+.site-header {
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.nav-wrap {
+    max-width: 1150px;
+    margin: auto;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: var(--primary);
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 23px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* BANNER */
+.page-banner {
+    background: linear-gradient(135deg, #10513e, #218363);
+    color: white;
+    padding: 85px 20px;
+    text-align: center;
+}
+
+.page-banner-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.page-banner .label {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 7px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.page-banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.page-banner p {
+    color: #e1eee8;
+    font-size: 16px;
+    max-width: 620px;
+    margin: auto;
+}
+
+/* CONTENT */
+.about-section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 25px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading span {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+/* INTRO */
+.about-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about-icon {
+    background: #e5f2eb;
+    min-height: 250px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+}
+
+.about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 13px;
+    font-size: 15px;
+}
+
+/* VISI MISI */
+.vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.vision-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #e7eee9;
+    transition: 0.3s;
+}
+
+.vision-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.vision-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: #e5f2eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin-bottom: 17px;
+}
+
+.vision-card h3 {
+    color: var(--primary);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.vision-card p,
+.vision-card li {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.vision-card ul {
+    padding-left: 20px;
+}
+
+/* FEATURES */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px 23px;
+    border-radius: 17px;
+    text-align: center;
+    border: 1px solid #e7eee9;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+.feature-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.feature-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* CTA */
+.cta-section {
+    max-width: 1050px;
+    margin: 0 auto 75px;
+    padding: 0 25px;
+}
+
+.cta-content {
+    background: linear-gradient(135deg, #10513e, #218363);
+    padding: 50px 25px;
+    border-radius: 22px;
+    color: white;
+    text-align: center;
+}
+
+.cta-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.cta-content p {
+    color: #e1eee8;
+    margin-bottom: 25px;
+}
+
+.btn-light {
+    display: inline-block;
+    background: white;
+    color: var(--primary);
+    padding: 12px 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-light:hover {
+    background: #e5f2eb;
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+.site-footer {
+    background: #103e31;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.site-footer p {
+    font-size: 13px;
+    color: #c5d8ce;
+}
+
+.footer-brand {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.08);
+    }
+
+    .navigation.show {
+        display: flex;
+    }
+
+    .page-banner {
+        padding: 65px 20px;
+    }
+
+    .page-banner h1 {
+        font-size: 34px;
+    }
+
+    .about-card {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    .about-icon {
+        min-height: 180px;
+        font-size: 75px;
+    }
+
+    .vision-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .cta-content h2 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="site-header">
+    <div class="nav-wrap">
+
+        <a href="index.html" class="brand">
+            <span class="brand-mark">E</span>
+            E-FIQIH
+        </a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+
+        <nav class="navigation" id="navigation">
+            <a href="index.html">Beranda</a>
+            <a href="materi.html">Materi</a>
+            <a href="kuis.html">Kuis</a>
+            <a href="tentang.html" class="active">Tentang</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- BANNER -->
+<section class="page-banner">
+    <div class="page-banner-content">
+        <span class="label">MENGENAL E-FIQIH</span>
+        <h1>Tentang Website E-FIQIH</h1>
+        <p>
+            Media pembelajaran digital yang membantu pengguna
+            mengenal dan memahami materi Fiqih dengan cara
+            yang lebih mudah, menarik, dan fleksibel.
+        </p>
+    </div>
+</section>
+
+<!-- TENTANG WEBSITE -->
+<section class="about-section">
+
+    <div class="section-heading">
+        <span>PROFIL WEBSITE</span>
+        <h2>Apa Itu E-FIQIH?</h2>
+        <p>
+            Mengenal lebih dekat tujuan dan manfaat dari
+            pengembangan website pembelajaran E-FIQIH.
+        </p>
+    </div>
+
+    <div class="about-card">
+
+        <div class="about-icon">
+            📖
+        </div>
+
+        <div class="about-text">
+            <h2>Belajar Fiqih Lebih Mudah</h2>
+
+            <p>
+                E-FIQIH merupakan website pembelajaran digital
+                yang dikembangkan sebagai media edukasi untuk
+                membantu pengguna mempelajari materi Fiqih
+                melalui perangkat komputer maupun telepon pintar.
+            </p>
+
+            <p>
+                Website ini menyediakan berbagai materi dasar
+                Fiqih yang disusun berdasarkan beberapa bab,
+                mulai dari Thaharah, Wudu dan Tayamum, Salat Fardu,
+                Puasa, Zakat, Jual Beli, Hukum Waris, hingga
+                Adab dalam Kehidupan Sehari-hari.
+            </p>
+
+            <p>
+                Selain materi pembelajaran, E-FIQIH juga dilengkapi
+                dengan latihan kuis untuk menguji pemahaman
+                pengguna setelah mempelajari materi.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- VISI MISI -->
+<section class="about-section">
+
+    <div class="section-heading">
+        <span>ARAH PENGEMBANGAN</span>
+        <h2>Visi dan Misi</h2>
+        <p>
+            Tujuan yang menjadi dasar pengembangan
+            website pembelajaran E-FIQIH.
+        </p>
+    </div>
+
+    <div class="vision-grid">
+
+        <div class="vision-card">
+            <div class="vision-icon">🎯</div>
+            <h3>Visi</h3>
+            <p>
+                Menjadi media pembelajaran digital yang
+                memudahkan pengguna dalam memahami materi
+                Fiqih secara praktis, menarik, dan dapat
+                diakses kapan saja melalui perangkat digital.
+            </p>
+        </div>
+
+        <div class="vision-card">
+            <div class="vision-icon">🚀</div>
+            <h3>Misi</h3>
+            <ul>
+                <li>Menyediakan materi Fiqih dalam bentuk digital.</li>
+                <li>Membantu proses belajar secara mandiri.</li>
+                <li>Menyajikan materi dengan tampilan sederhana dan menarik.</li>
+                <li>Menyediakan kuis untuk mengukur pemahaman pengguna.</li>
+                <li>Mendukung pemanfaatan teknologi dalam pendidikan.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FITUR WEBSITE -->
+<section class="about-section">
+
+    <div class="section-heading">
+        <span>FITUR PEMBELAJARAN</span>
+        <h2>Fitur yang Tersedia</h2>
+        <p>
+            Beberapa fitur utama yang dapat digunakan
+            dalam website E-FIQIH.
+        </p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🏠</div>
+            <h3>Beranda</h3>
+            <p>
+                Halaman utama yang memberikan pengenalan
+                dan informasi singkat mengenai E-FIQIH.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Materi Fiqih</h3>
+            <p>
+                Menyediakan kumpulan materi Fiqih yang
+                disusun berdasarkan bab pembelajaran.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Kuis Pembelajaran</h3>
+            <p>
+                Latihan soal untuk menguji pemahaman
+                pengguna terhadap materi yang dipelajari.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2>Mulai Perjalanan Belajarmu!</h2>
+        <p>
+            Pelajari berbagai materi Fiqih dan uji
+            pemahamanmu melalui kuis interaktif E-FIQIH.
+        </p>
+        <a href="materi.html" class="btn-light">
+            Mulai Belajar Sekarang →
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-brand">E-FIQIH</div>
+    <p>
+        Media Pembelajaran Digital Materi Fiqih
+    </p>
+    <p style="margin-top: 12px;">
+        © 2026 E-FIQIH. Semua Hak Dilindungi.
+    </p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navigation = document.getElementById("navigation");
+
+menuBtn.addEventListener("click", function() {
+    navigation.classList.toggle("show");
+});
+
+document.querySelectorAll(".navigation a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navigation.classList.remove("show");
+    });
+});
+</script>
+
+</body>
+</html>

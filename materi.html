@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi Fiqih | E-FIQIH</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f6;
+    margin: 0;
+    color: #263b34;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #126b50;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+.materi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.materi-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.07);
+}
+
+.materi-card h2 {
+    color: #126b50;
+    font-size: 21px;
+}
+
+.materi-card p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    background: #126b50;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn:hover {
+    background: #0b503c;
+}
+
+.kembali {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #126b50;
+    text-decoration: none;
+}
+
+#detailMateri {
+    display: none;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.07);
+    line-height: 1.9;
+}
+
+#detailMateri h2,
+#detailMateri h3 {
+    color: #126b50;
+}
+
+#detailMateri p {
+    color: #444;
+}
+
+#detailMateri li {
+    margin-bottom: 8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="index.html" class="kembali">← Kembali ke Beranda</a>
+
+<div id="daftarMateri">
+
+<h1>Materi Pembelajaran Fiqih</h1>
+
+<p class="subtitle">
+Pelajari delapan bab materi Fiqih untuk memahami dasar-dasar
+ibadah dan penerapannya dalam kehidupan sehari-hari.
+</p>
+
+<div class="materi-grid">
+
+<div class="materi-card">
+<h2>💧 Bab 1. Thaharah</h2>
+<p>Mempelajari pengertian bersuci, macam-macam najis dan hadas.</p>
+<button class="btn" onclick="bukaMateri('thaharah')">Pelajari Materi →</button>
+</div>
+
+<div class="materi-card">
+<h2>🤲 Bab 2. Wudhu</h2>
+<p>Mempelajari syarat, rukun, sunnah dan tata cara wudhu.</p>
+<button class="btn" onclick="bukaMateri('wudhu')">Pelajari Materi →</button>
+</div>
+
+<div class="materi-card">
+<h2>🕌 Bab 3. Shalat</h2>
+<p>Mengenal syarat, rukun dan tata cara pelaksanaan shalat.</p>
+<button class="btn" onclick="bukaMateri('shalat')">Pelajari Materi →</button>
+</div>
+
+<div class="materi-card">
+<h2>🌙 Bab 4. Puasa</h2>
+<p>Mempelajari syarat, rukun dan hal-hal yang membatalkan puasa.</p>
+<button class="btn" onclick="bukaMateri('puasa')">Pelajari Materi →</button>
+</div>
+
+<div class="materi-card">
+<h2>💰 Bab 5. Zakat</h2>
+<p>Mengenal jenis zakat, syarat wajib dan penerima zakat.</p>
+<button class="btn" onclick="bukaMateri('zakat')">Pelajari Materi →</button>
+</div>
+
+<div class="materi-card">
+<h2>🕋 Bab 6. Haji dan Umrah</h2>
+<p>Mempelajari syarat, rukun dan pelaksanaan haji serta umrah.</p>
+<button class="btn" onclick="bukaMateri('haji')">Pelajari Materi →</button>
+</div>
+
+<div class="materi-card">
+<h2>🍽️ Bab 7. Makanan Halal dan Haram</h2>
+<p>Mempelajari ketentuan makanan halal dan haram dalam Islam.</p>
+<button class="btn" onclick="bukaMateri('makanan')">Pelajari Materi →</button>
+</div>
+
+<div class="materi-card">
+<h2>🤝 Bab 8. Muamalah</h2>
+<p>Mengenal jual beli, utang piutang dan hubungan sosial.</p>
+<button class="btn" onclick="bukaMateri('muamalah')">Pelajari Materi →</button>
+</div>
+
+</div>
+</div>
+
+<div id="detailMateri">
+    <button class="btn" onclick="kembaliMateri()">← Kembali ke Daftar Materi</button>
+    <div id="isiMateri"></div>
+</div>
+
+</div>
+
+<script>
+const materi = {
+
+thaharah: {
+judul: "Bab 1. Thaharah",
+isi: `
+<h3>1. Pengertian Thaharah</h3>
+<p>Thaharah adalah bersuci dari hadas dan najis sesuai ketentuan syariat Islam. Bersuci merupakan salah satu hal penting sebelum melaksanakan ibadah tertentu.</p>
+
+<h3>2. Macam-Macam Thaharah</h3>
+<ul>
+<li>Bersuci dari hadas kecil dengan berwudhu.</li>
+<li>Bersuci dari hadas besar dengan mandi wajib.</li>
+<li>Bersuci menggunakan tayamum ketika tidak dapat menggunakan air dengan alasan yang dibenarkan.</li>
+</ul>
+
+<h3>3. Macam-Macam Najis</h3>
+<p>Dalam pembahasan fiqih, najis dibagi menjadi najis mukhaffafah (ringan), mutawassitah (sedang), dan mughallazah (berat).</p>
+
+<h3>4. Hikmah Thaharah</h3>
+<p>Menjaga kebersihan tubuh, pakaian, tempat ibadah serta membiasakan hidup bersih dan sehat.</p>
+`
+},
+
+wudhu: {
+judul: "Bab 2. Wudhu",
+isi: `
+<h3>1. Pengertian Wudhu</h3>
+<p>Wudhu adalah bersuci menggunakan air suci dan menyucikan pada anggota tubuh tertentu dengan tata cara yang telah ditentukan.</p>
+
+<h3>2. Syarat Wudhu</h3>
+<ul>
+<li>Beragama Islam.</li>
+<li>Menggunakan air yang suci dan menyucikan.</li>
+<li>Tidak ada sesuatu yang menghalangi air sampai ke kulit.</li>
+<li>Sudah mumayyiz.</li>
+</ul>
+
+<h3>3. Rukun Wudhu</h3>
+<ul>
+<li>Niat.</li>
+<li>Membasuh wajah.</li>
+<li>Membasuh kedua tangan sampai siku.</li>
+<li>Mengusap sebagian kepala.</li>
+<li>Membasuh kedua kaki sampai mata kaki.</li>
+<li>Tertib.</li>
+</ul>
+
+<h3>4. Hal yang Membatalkan Wudhu</h3>
+<p>Di antaranya keluarnya sesuatu dari qubul atau dubur, hilang akal, dan tidur dalam keadaan yang membatalkan wudhu menurut ketentuan fiqih.</p>
+`
+},
+
+shalat: {
+judul: "Bab 3. Shalat",
+isi: `
+<h3>1. Pengertian Shalat</h3>
+<p>Shalat adalah ibadah yang terdiri dari perkataan dan perbuatan tertentu, dimulai dengan takbiratul ihram dan diakhiri dengan salam.</p>
+
+<h3>2. Shalat Wajib</h3>
+<ul>
+<li>Subuh: 2 rakaat.</li>
+<li>Zuhur: 4 rakaat.</li>
+<li>Asar: 4 rakaat.</li>
+<li>Magrib: 3 rakaat.</li>
+<li>Isya: 4 rakaat.</li>
+</ul>
+
+<h3>3. Syarat Sah Shalat</h3>
+<p>Suci dari hadas dan najis, menutup aurat, masuk waktu shalat, menghadap kiblat, serta mengetahui tata cara shalat.</p>
+
+<h3>4. Hikmah Shalat</h3>
+<p>Melatih kedisiplinan, meningkatkan keimanan, mendekatkan diri kepada Allah, dan mencegah perbuatan keji serta mungkar.</p>
+`
+},
+
+puasa: {
+judul: "Bab 4. Puasa",
+isi: `
+<h3>1. Pengertian Puasa</h3>
+<p>Puasa adalah menahan diri dari hal-hal yang membatalkan puasa sejak terbit fajar hingga terbenam matahari disertai niat.</p>
+
+<h3>2. Syarat Wajib Puasa</h3>
+<ul>
+<li>Islam.</li>
+<li>Baligh.</li>
+<li>Berakal.</li>
+<li>Mampu menjalankan puasa.</li>
+</ul>
+
+<h3>3. Rukun Puasa</h3>
+<p>Niat dan menahan diri dari segala hal yang membatalkan puasa sejak waktu fajar sampai magrib.</p>
+
+<h3>4. Hal yang Membatalkan Puasa</h3>
+<p>Makan dan minum dengan sengaja, muntah dengan sengaja, serta hal-hal lain yang ditetapkan sebagai pembatal puasa dalam fiqih.</p>
+
+<h3>5. Hikmah Puasa</h3>
+<p>Melatih kesabaran, kepedulian sosial, kedisiplinan, dan meningkatkan ketakwaan.</p>
+`
+},
+
+zakat: {
+judul: "Bab 5. Zakat",
+isi: `
+<h3>1. Pengertian Zakat</h3>
+<p>Zakat adalah harta tertentu yang wajib dikeluarkan oleh seorang muslim sesuai ketentuan syariat untuk diberikan kepada golongan yang berhak menerimanya.</p>
+
+<h3>2. Jenis Zakat</h3>
+<ul>
+<li>Zakat fitrah, yang berkaitan dengan bulan Ramadan dan Idulfitri.</li>
+<li>Zakat mal, yaitu zakat atas harta yang memenuhi persyaratan.</li>
+</ul>
+
+<h3>3. Golongan Penerima Zakat</h3>
+<p>Delapan golongan penerima zakat adalah fakir, miskin, amil, mualaf, riqab, gharim, fisabilillah, dan ibnu sabil.</p>
+
+<h3>4. Hikmah Zakat</h3>
+<p>Membantu orang yang membutuhkan, membersihkan harta, dan memperkuat kepedulian sosial.</p>
+`
+},
+
+haji: {
+judul: "Bab 6. Haji dan Umrah",
+isi: `
+<h3>1. Pengertian Haji</h3>
+<p>Haji adalah berkunjung ke Baitullah untuk melaksanakan ibadah tertentu pada waktu yang telah ditentukan dengan memenuhi syarat dan rukunnya.</p>
+
+<h3>2. Pengertian Umrah</h3>
+<p>Umrah adalah ibadah mengunjungi Baitullah dengan melaksanakan ihram, tawaf, sai, dan tahalul.</p>
+
+<h3>3. Rukun Haji</h3>
+<ul>
+<li>Ihram.</li>
+<li>Wukuf di Arafah.</li>
+<li>Tawaf ifadah.</li>
+<li>Sai.</li>
+<li>Tahalul.</li>
+<li>Tertib.</li>
+</ul>
+
+<h3>4. Hikmah Haji dan Umrah</h3>
+<p>Meningkatkan keimanan, melatih kesabaran, serta mempererat persaudaraan umat Islam.</p>
+`
+},
+
+makanan: {
+judul: "Bab 7. Makanan Halal dan Haram",
+isi: `
+<h3>1. Pengertian Makanan Halal</h3>
+<p>Makanan halal adalah makanan yang diperbolehkan untuk dikonsumsi berdasarkan ketentuan syariat Islam.</p>
+
+<h3>2. Pengertian Makanan Haram</h3>
+<p>Makanan haram adalah makanan yang dilarang untuk dikonsumsi menurut syariat Islam.</p>
+
+<h3>3. Contoh Makanan Halal</h3>
+<ul>
+<li>Buah-buahan.</li>
+<li>Sayuran.</li>
+<li>Ikan.</li>
+<li>Daging hewan yang halal dan disembelih sesuai ketentuan syariat.</li>
+</ul>
+
+<h3>4. Contoh Makanan Haram</h3>
+<ul>
+<li>Bangkai, dengan pengecualian yang dijelaskan dalam syariat.</li>
+<li>Darah yang mengalir.</li>
+<li>Daging babi.</li>
+<li>Hewan yang disembelih bukan atas nama Allah.</li>
+</ul>
+
+<h3>5. Hikmah Mengonsumsi Makanan Halal</h3>
+<p>Menjaga kesehatan, kebersihan, dan ketaatan kepada Allah.</p>
+`
+},
+
+muamalah: {
+judul: "Bab 8. Muamalah",
+isi: `
+<h3>1. Pengertian Muamalah</h3>
+<p>Muamalah adalah aturan Islam yang mengatur hubungan antarmanusia dalam urusan kehidupan sosial dan ekonomi.</p>
+
+<h3>2. Contoh Muamalah</h3>
+<ul>
+<li>Jual beli.</li>
+<li>Sewa menyewa.</li>
+<li>Utang piutang.</li>
+<li>Kerja sama usaha.</li>
+</ul>
+
+<h3>3. Prinsip Muamalah</h3>
+<ul>
+<li>Saling rela dan tidak ada paksaan.</li>
+<li>Jujur dan amanah.</li>
+<li>Tidak mengandung riba.</li>
+<li>Tidak merugikan pihak lain.</li>
+</ul>
+
+<h3>4. Hikmah Muamalah</h3>
+<p>Menciptakan hubungan sosial yang baik, adil, saling membantu, dan menjaga kepercayaan antarsesama.</p>
+`
+}
+
+};
+
+function bukaMateri(nama) {
+    const data = materi[nama];
+
+    if (!data) {
+        alert("Materi tidak ditemukan.");
+        return;
+    }
+
+    document.getElementById("daftarMateri").style.display = "none";
+    document.getElementById("detailMateri").style.display = "block";
+
+    document.getElementById("isiMateri").innerHTML =
+        "<h1>" + data.judul + "</h1>" + data.isi;
+
+    window.scrollTo(0, 0);
+}
+
+function kembaliMateri() {
+    document.getElementById("detailMateri").style.display = "none";
+    document.getElementById("daftarMateri").style.display = "block";
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>

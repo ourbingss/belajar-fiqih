@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beranda | E-FIQIH</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f8f6;
+            color: #173c34;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .site-header {
+            background: #ffffff;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            color: #08745e;
+            text-decoration: none;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 30px;
+        }
+
+        .navigation a {
+            color: #34564c;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .navigation a:hover {
+            color: #08745e;
+        }
+
+        /* =========================
+           HERO / TAMPILAN AWAL
+        ========================= */
+
+        .hero-section {
+            background: #e8f3ec;
+            padding: 90px 7%;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: #08745e;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            color: #173c34;
+            font-size: 44px;
+            line-height: 1.35;
+            max-width: 850px;
+            margin: 0 auto 20px;
+        }
+
+        .hero-content p {
+            color: #64756e;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 720px;
+            margin: auto;
+        }
+
+        .hero-buttons {
+            margin-top: 32px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: #176b55;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #105440;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            color: #176b55;
+            text-decoration: none;
+            padding: 15px 25px;
+            margin-left: 10px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           PENGENALAN WEBSITE
+        ========================= */
+
+        .intro-section {
+            padding: 65px 7%;
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .intro-section h2 {
+            font-size: 29px;
+            margin-bottom: 18px;
+        }
+
+        .intro-section p {
+            max-width: 780px;
+            margin: auto;
+            color: #64756e;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           KEUNGGULAN WEBSITE
+        ========================= */
+
+        .feature-section {
+            padding: 65px 7%;
+            background: #ffffff;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .section-label {
+            color: #08745e;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            margin: 15px 0;
+            color: #173c34;
+        }
+
+        .section-heading p {
+            color: #718096;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .feature-card {
+            background: #f5f8f6;
+            padding: 30px 25px;
+            border-radius: 17px;
+            border: 1px solid #e0e9e4;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            color: #08745e;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .feature-link {
+            color: #176b55;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* =========================
+           MATERI PEMBELAJARAN
+        ========================= */
+
+        .home-material-section {
+            padding: 65px 20px;
+            background: #f3f8f5;
+        }
+
+        .home-material-section .section-heading {
+            margin-bottom: 50px;
+        }
+
+        .home-material-section .section-heading h2 {
+            font-size: 36px;
+        }
+
+        .home-material-section .section-heading p {
+            font-size: 17px;
+        }
+
+        .material-preview {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        .material-preview-card {
+            display: block;
+            background: #ffffff;
+            padding: 28px 23px;
+            min-height: 215px;
+            border: 1px solid #e0e9e4;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .material-preview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+        }
+
+        .material-icon {
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .material-preview-card h3 {
+            color: #08745e;
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .material-preview-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .center-button {
+            text-align: center;
+            margin-top: 43px;
+        }
+
+        /* =========================
+           KUIS
+        ========================= */
+
+        .quiz-section {
+            padding: 65px 20px;
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .quiz-section h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-section p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .site-footer {
+            background: #173c34;
+            color: #ffffff;
+            padding: 35px 7%;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .site-footer p {
+            font-size: 13px;
+            color: #d3e2da;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           RESPONSIVE TABLET
+        ========================= */
+
+        @media (max-width: 1000px) {
+            .material-preview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+        }
+
+        /* =========================
+           RESPONSIVE HP
+        ========================= */
+
+        @media (max-width: 600px) {
+            .site-header {
+                padding: 16px 5%;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .navigation {
+                gap: 17px;
+            }
+
+            .navigation a {
+                font-size: 12px;
+            }
+
+            .hero-section {
+                padding: 65px 6%;
+            }
+
+            .hero-content h1 {
+                font-size: 29px;
+            }
+
+            .hero-content p {
+                font-size: 14px;
+            }
+
+            .btn-secondary {
+                display: block;
+                margin: 10px 0 0;
+            }
+
+            .intro-section h2,
+            .quiz-section h2 {
+                font-size: 25px;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+
+            .material-preview {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .home-material-section .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .home-material-section .section-heading p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <header class="site-header">
+
+        <a href="index.html" class="brand">
+            E-FIQIH
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html">Beranda</a>
+            <a href="materi.html">Materi</a>
+            <a href="kuis.html">Kuis</a>
+            <a href="tentang.html">Tentang</a>
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         TAMPILAN AWAL
+    ========================= -->
+
+    <section class="hero-section">
+
+        <div class="hero-container">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    SELAMAT DATANG DI E-FIQIH
+                </span>
+
+                <h1>
+                    Belajar Fiqih Lebih Mudah dan Menyenangkan
+                </h1>
+
+                <p>
+                    E-FIQIH merupakan website pembelajaran
+                    digital yang menyediakan berbagai materi
+                    Fiqih Islam. Pelajari materi, pahami
+                    penjelasannya, dan uji kemampuan melalui
+                    latihan kuis.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="materi.html" class="btn-primary">
+                        Mulai Belajar →
+                    </a>
+
+                    <a href="tentang.html" class="btn-secondary">
+                        Tentang Website
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PENGENALAN WEBSITE
+    ========================= -->
+
+    <section class="intro-section">
+
+        <h2>Mengenal Pembelajaran Fiqih</h2>
+
+        <p>
+            Melalui website E-FIQIH, siswa dapat mempelajari
+            berbagai ketentuan ibadah dan kehidupan sehari-hari
+            dalam Islam. Materi disusun menjadi delapan bab
+            agar lebih mudah dipahami dan dipelajari.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         KEUNGGULAN WEBSITE
+    ========================= -->
+
+    <section class="feature-section">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                KEUNGGULAN WEBSITE
+            </span>
+
+            <h2>Belajar Fiqih dengan Cara yang Berbeda</h2>
+
+            <p>
+                E-FIQIH menyediakan fasilitas pembelajaran
+                yang praktis dan mudah digunakan.
+            </p>
+
+        </div>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📚</div>
+
+                <h3>Materi Pembelajaran</h3>
+
+                <p>
+                    Pelajari delapan bab materi Fiqih
+                    yang disusun secara terstruktur
+                    dan mudah dipahami.
+                </p>
+
+                <a href="materi.html" class="feature-link">
+                    Pelajari Materi →
+                </a>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📝</div>
+
+                <h3>Latihan Kuis</h3>
+
+                <p>
+                    Uji pemahaman melalui 40 soal latihan
+                    dari seluruh bab materi Fiqih.
+                    Lihat nilai dan pembahasan jawaban.
+                </p>
+
+                <a href="kuis.html" class="feature-link">
+                    Mulai Kuis →
+                </a>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📱</div>
+
+                <h3>Akses Fleksibel</h3>
+
+                <p>
+                    Website dapat diakses melalui handphone,
+                    tablet, maupun komputer selama
+                    terhubung dengan internet.
+                </p>
+
+                <a href="tentang.html" class="feature-link">
+                    Tentang Website →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         8 BAB MATERI PEMBELAJARAN
+    ========================= -->
+
+    <section class="home-material-section" id="materi">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                MATERI PEMBELAJARAN
+            </span>
+
+            <h2>Pelajari Berbagai Bab Fiqih</h2>
+
+            <p>
+                Terdapat delapan materi pembelajaran
+                yang dapat dipelajari melalui E-FIQIH.
+            </p>
+
+        </div>
+
+
+        <div class="material-preview">
+
+            <!-- BAB 1 -->
+            <a href="detail-materi.html?materi=thaharah"
+               class="material-preview-card">
+
+                <div class="material-icon">💧</div>
+
+                <h3>Thaharah</h3>
+
+                <p>
+                    Memahami tata cara bersuci, pengertian
+                    najis, hadas, serta cara membersihkan
+                    diri dalam Islam.
+                </p>
+
+            </a>
+
+
+            <!-- BAB 2 -->
+            <a href="detail-materi.html?materi=wudu-tayamum"
+               class="material-preview-card">
+
+                <div class="material-icon">🚿</div>
+
+                <h3>Wudu dan Tayamum</h3>
+
+                <p>
+                    Mempelajari pengertian, syarat, rukun,
+                    sunah, dan hal-hal yang membatalkan
+                    wudu serta tata cara tayamum.
+                </p>
+
+            </a>
+
+
+            <!-- BAB 3 -->
+            <a href="detail-materi.html?materi=salat-fardu"
+               class="material-preview-card">
+
+                <div class="material-icon">🕌</div>
+
+                <h3>Salat Fardu</h3>
+
+                <p>
+                    Memahami ketentuan salat wajib,
+                    syarat sah, rukun salat, dan
+                    lima waktu salat fardu.
+                </p>
+
+            </a>
+
+
+            <!-- BAB 4 -->
+            <a href="detail-materi.html?materi=puasa"
+               class="material-preview-card">
+
+                <div class="material-icon">🌙</div>
+
+                <h3>Puasa</h3>
+
+                <p>
+                    Mempelajari pengertian puasa, syarat,
+                    rukun, hal-hal yang membatalkan
+                    puasa, dan hikmah berpuasa.
+                </p>
+
+            </a>
+
+
+            <!-- BAB 5 -->
+            <a href="detail-materi.html?materi=zakat"
+               class="material-preview-card">
+
+                <div class="material-icon">🤲</div>
+
+                <h3>Zakat</h3>
+
+                <p>
+                    Memahami pengertian zakat, zakat fitrah,
+                    zakat mal, syarat zakat, dan golongan
+                    yang berhak menerima zakat.
+                </p>
+
+            </a>
+
+
+            <!-- BAB 6 -->
+            <a href="detail-materi.html?materi=jual-beli"
+               class="material-preview-card">
+
+                <div class="material-icon">🛒</div>
+
+                <h3>Jual Beli</h3>
+
+                <p>
+                    Mempelajari hukum jual beli, rukun,
+                    syarat transaksi, serta jual beli
+                    yang diperbolehkan dan dilarang.
+                </p>
+
+            </a>
+
+
+            <!-- BAB 7 -->
+            <a href="detail-materi.html?materi=waris"
+               class="material-preview-card">
+
+                <div class="material-icon">⚖️</div>
+
+                <h3>Hukum Waris</h3>
+
+                <p>
+                    Mengenal pengertian waris, ahli waris,
+                    ketentuan pembagian harta warisan,
+                    dan prinsip hukum waris Islam.
+                </p>
+
+            </a>
+
+
+            <!-- BAB 8 -->
+            <a href="detail-materi.html?materi=adab"
+               class="material-preview-card">
+
+                <div class="material-icon">🌱</div>
+
+                <h3>Adab dalam Islam</h3>
+
+                <p>
+                    Mempelajari adab kepada Allah,
+                    orang tua, guru, sesama manusia,
+                    serta perilaku terpuji sehari-hari.
+                </p>
+
+            </a>
+
+        </div>
+
+
+        <div class="center-button">
+
+            <a href="materi.html" class="btn-primary">
+                Lihat Semua Materi →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         BAGIAN KUIS
+    ========================= -->
+
+    <section class="quiz-section">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                LATIHAN SOAL
+            </span>
+
+            <h2>Seberapa Paham Kamu?</h2>
+
+            <p>
+                Uji pemahamanmu melalui 40 soal latihan
+                yang berasal dari delapan bab materi Fiqih.
+                Kerjakan soal dan lihat hasil nilaimu.
+            </p>
+
+            <a href="kuis.html" class="btn-primary">
+                Mulai Kuis →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer class="site-footer">
+
+        <div class="footer-brand">
+            E-FIQIH
+        </div>
+
+        <p>
+            Media Pembelajaran Fiqih Digital
+        </p>
+
+        <p>
+            © 2026 E-FIQIH. Semua Hak Dilindungi.
+        </p>
+
+    </footer>
+
+</body>
+</html>

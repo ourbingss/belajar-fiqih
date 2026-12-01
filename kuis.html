@@ -1,0 +1,1283 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Pembelajaran Fiqih | E-FIQIH</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f8f6;
+    color: #26352f;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.site-header {
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-wrap {
+    max-width: 1150px;
+    margin: auto;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #176b4d;
+}
+
+.brand-mark {
+    background: #176b4d;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 10px;
+}
+
+.navigation {
+    display: flex;
+    gap: 30px;
+}
+
+.navigation a {
+    font-size: 14px;
+    font-weight: 600;
+    color: #52625a;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: #168458;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+}
+
+.page-banner {
+    background: linear-gradient(135deg, #105b43, #218a64);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.page-banner span {
+    color: #b9e8d2;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.page-banner h1 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.page-banner p {
+    color: #e0f2e9;
+    max-width: 650px;
+    margin: auto;
+}
+
+.quiz-container {
+    max-width: 850px;
+    margin: 45px auto 80px;
+    padding: 0 20px;
+}
+
+.quiz-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.info-card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.info-card small {
+    color: #829087;
+    font-size: 12px;
+}
+
+.info-card h3 {
+    color: #176b4d;
+    font-size: 23px;
+}
+
+.timer-warning {
+    color: #d64c3f !important;
+}
+
+.progress-box {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #e8eee9;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #168458;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.quiz-card {
+    background: white;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 7px 25px rgba(0,0,0,.05);
+}
+
+.quiz-label {
+    display: inline-block;
+    background: #e7f5ed;
+    color: #168458;
+    font-size: 12px;
+    padding: 6px 13px;
+    border-radius: 30px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.question-number {
+    color: #829087;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.question-text {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.answer-list {
+    display: grid;
+    gap: 13px;
+}
+
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    border: 1.5px solid #e4ebe6;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.answer-option:hover {
+    border-color: #168458;
+    background: #f4faf6;
+}
+
+.answer-option.selected {
+    border-color: #168458;
+    background: #eaf7ef;
+}
+
+.answer-letter {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #edf2ee;
+    border-radius: 9px;
+    color: #176b4d;
+    font-weight: 700;
+}
+
+.answer-option.selected .answer-letter {
+    background: #168458;
+    color: white;
+}
+
+.answer-option input {
+    display: none;
+}
+
+.quiz-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.btn {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: #168458;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #106c48;
+}
+
+.btn-secondary {
+    background: #e7f5ed;
+    color: #176b4d;
+}
+
+.btn-secondary:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.btn-finish {
+    background: #d99a25;
+    color: white;
+}
+
+.question-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.question-dot {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #dfe8e1;
+    background: white;
+    border-radius: 9px;
+    color: #52625a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.question-dot.active {
+    background: #168458;
+    color: white;
+    border-color: #168458;
+}
+
+.question-dot.answered {
+    background: #dff3e6;
+    color: #176b4d;
+    border-color: #a9d7bb;
+}
+
+.question-dot.active.answered {
+    background: #168458;
+    color: white;
+}
+
+.result-card {
+    display: none;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 7px 25px rgba(0,0,0,.05);
+}
+
+.result-circle {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: #e7f5ed;
+    color: #168458;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin: 20px auto;
+}
+
+.result-circle strong {
+    font-size: 38px;
+}
+
+.result-circle span {
+    font-size: 13px;
+}
+
+.result-card h2 {
+    color: #176b4d;
+    margin-bottom: 8px;
+}
+
+.result-card p {
+    color: #718078;
+}
+
+.result-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.result-summary div {
+    padding: 15px 8px;
+    background: #f5f8f6;
+    border-radius: 12px;
+}
+
+.result-summary strong {
+    display: block;
+    color: #176b4d;
+    font-size: 23px;
+}
+
+.result-summary small {
+    color: #829087;
+    font-size: 11px;
+}
+
+.review-section {
+    text-align: left;
+    margin-top: 35px;
+}
+
+.review-section h3 {
+    margin-bottom: 18px;
+    color: #176b4d;
+}
+
+.review-item {
+    border: 1px solid #e4ebe6;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 13px;
+}
+
+.review-item h4 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.review-item p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.correct-text {
+    color: #168458 !important;
+}
+
+.wrong-text {
+    color: #d64c3f !important;
+}
+
+.site-footer {
+    background: #123f30;
+    color: white;
+    padding: 35px 20px 20px;
+}
+
+.footer-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-brand {
+    max-width: 420px;
+}
+
+.footer-brand p {
+    color: #c8ded3;
+    font-size: 13px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #d6e8df;
+    font-size: 13px;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.15);
+    margin-top: 25px;
+    padding-top: 18px;
+    font-size: 12px;
+    color: #c8ded3;
+}
+
+@media(max-width:700px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .navigation.show {
+        display: flex;
+    }
+
+    .page-banner h1 {
+        font-size: 27px;
+    }
+
+    .quiz-info {
+        gap: 8px;
+    }
+
+    .info-card {
+        padding: 12px 5px;
+    }
+
+    .info-card h3 {
+        font-size: 19px;
+    }
+
+    .quiz-card {
+        padding: 20px;
+    }
+
+    .question-text {
+        font-size: 17px;
+    }
+
+    .quiz-navigation {
+        flex-wrap: wrap;
+    }
+
+    .quiz-navigation .btn {
+        flex: 1;
+    }
+
+    .result-summary {
+        gap: 7px;
+    }
+
+    .result-summary strong {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="nav-wrap">
+        <a href="index.html" class="brand">
+            <span class="brand-mark">E</span>
+            <span>E-FIQIH</span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn">☰</button>
+
+        <nav class="navigation" id="navigation">
+            <a href="index.html">Beranda</a>
+            <a href="materi.html">Materi</a>
+            <a href="kuis.html" class="active">Kuis</a>
+            <a href="tentang.html">Tentang</a>
+        </nav>
+    </div>
+</header>
+
+<section class="page-banner">
+    <span>E-FIQIH • UJI PEMAHAMAN</span>
+    <h1>Kuis Pembelajaran Fiqih</h1>
+    <p>Uji pengetahuan dan pemahamanmu tentang materi Fiqih melalui 40 soal latihan dari delapan bab pembelajaran.</p>
+</section>
+
+<main class="quiz-container">
+
+    <div id="quizArea">
+
+        <div class="quiz-info">
+            <div class="info-card">
+                <small>Jumlah Soal</small>
+                <h3>40</h3>
+            </div>
+
+            <div class="info-card">
+                <small>Waktu</small>
+                <h3 id="timer">40:00</h3>
+            </div>
+
+            <div class="info-card">
+                <small>Terjawab</small>
+                <h3 id="answeredCount">0/40</h3>
+            </div>
+        </div>
+
+        <div class="progress-box">
+            <div class="progress-text">
+                <span>Progres Pengerjaan</span>
+                <span id="progressPercent">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="quiz-card">
+
+            <span class="quiz-label" id="chapterLabel">BAB 1 • THAHARAH</span>
+
+            <p class="question-number" id="questionNumber">SOAL 1 DARI 40</p>
+
+            <h2 class="question-text" id="questionText"></h2>
+
+            <div class="answer-list" id="answerList"></div>
+
+            <div class="quiz-navigation">
+                <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()">← Sebelumnya</button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+                <button class="btn btn-finish" id="finishBtn" onclick="finishQuiz()" style="display:none;">Selesaikan Kuis</button>
+            </div>
+        </div>
+
+        <div class="question-navigation" id="questionNavigation"></div>
+
+    </div>
+
+    <div class="result-card" id="resultArea">
+
+        <span class="quiz-label">HASIL PEMBELAJARAN E-FIQIH</span>
+
+        <div class="result-circle">
+            <strong id="finalScore">0</strong>
+            <span>Nilai Akhir</span>
+        </div>
+
+        <h2 id="resultTitle">Kuis Selesai!</h2>
+        <p id="resultMessage"></p>
+
+        <div class="result-summary">
+            <div>
+                <strong id="correctCount">0</strong>
+                <small>Jawaban Benar</small>
+            </div>
+
+            <div>
+                <strong id="wrongCount">0</strong>
+                <small>Jawaban Salah</small>
+            </div>
+
+            <div>
+                <strong id="emptyCount">0</strong>
+                <small>Tidak Dijawab</small>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="restartQuiz()">Ulangi Kuis</button>
+        <a href="materi.html" class="btn btn-secondary">Pelajari Materi</a>
+
+        <div class="review-section">
+            <h3>Pembahasan Jawaban</h3>
+            <div id="reviewList"></div>
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <h3>E-FIQIH</h3>
+            <p>Media pembelajaran Fiqih digital untuk membantu memahami ajaran Islam.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Beranda</a>
+            <a href="materi.html">Materi</a>
+            <a href="kuis.html">Kuis</a>
+            <a href="tentang.html">Tentang</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 E-FIQIH. Media Pembelajaran Fiqih Digital.
+    </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navigation = document.getElementById("navigation");
+
+menuBtn.addEventListener("click", function() {
+    navigation.classList.toggle("show");
+});
+
+const questions = [
+
+/* BAB 1 - THAHARAH */
+
+{
+chapter:"BAB 1 • THAHARAH",
+q:"Apa yang dimaksud dengan thaharah dalam Islam?",
+options:["Membersihkan harta","Bersuci dari hadas dan najis","Melaksanakan ibadah puasa","Membaca doa sebelum tidur"],
+answer:1,
+explanation:"Thaharah adalah bersuci dari hadas dan najis sesuai ketentuan syariat Islam."
+},
+{
+chapter:"BAB 1 • THAHARAH",
+q:"Mengapa thaharah penting sebelum melaksanakan salat?",
+options:["Menjadi syarat sah salat","Menggantikan kewajiban salat","Menambah jumlah rakaat","Menghilangkan kewajiban puasa"],
+answer:0,
+explanation:"Bersuci dari hadas dan najis merupakan salah satu syarat sah salat."
+},
+{
+chapter:"BAB 1 • THAHARAH",
+q:"Najis yang tergolong berat disebut...",
+options:["Mukhaffafah","Mutawassitah","Mughallazah","Makruh"],
+answer:2,
+explanation:"Najis mughallazah adalah najis berat, yaitu najis anjing dan babi menurut ketentuan fikih."
+},
+{
+chapter:"BAB 1 • THAHARAH",
+q:"Contoh najis mutawassitah adalah...",
+options:["Air hujan","Darah","Debu suci","Air laut"],
+answer:1,
+explanation:"Darah termasuk contoh najis mutawassitah atau najis sedang."
+},
+{
+chapter:"BAB 1 • THAHARAH",
+q:"Apa tujuan utama bersuci dalam Islam?",
+options:["Agar terlihat kaya","Menjaga kesucian diri untuk beribadah","Agar tidak perlu berwudu","Menggantikan semua ibadah"],
+answer:1,
+explanation:"Bersuci bertujuan menjaga kesucian diri dan memenuhi ketentuan ibadah."
+},
+
+/* BAB 2 - WUDU DAN TAYAMUM */
+
+{
+chapter:"BAB 2 • WUDU DAN TAYAMUM",
+q:"Wudu dilakukan untuk menghilangkan...",
+options:["Hadas kecil","Hadas besar","Semua dosa","Rasa lapar"],
+answer:0,
+explanation:"Wudu merupakan cara bersuci untuk menghilangkan hadas kecil."
+},
+{
+chapter:"BAB 2 • WUDU DAN TAYAMUM",
+q:"Berapa jumlah rukun wudu menurut mazhab Syafi'i?",
+options:["Empat","Lima","Enam","Tujuh"],
+answer:2,
+explanation:"Rukun wudu menurut mazhab Syafi'i berjumlah enam."
+},
+{
+chapter:"BAB 2 • WUDU DAN TAYAMUM",
+q:"Bagian tubuh yang dibasuh dalam wudu setelah wajah adalah...",
+options:["Kedua tangan sampai siku","Kedua telinga","Leher","Dada"],
+answer:0,
+explanation:"Setelah membasuh wajah, rukun wudu berikutnya adalah membasuh kedua tangan sampai siku."
+},
+{
+chapter:"BAB 2 • WUDU DAN TAYAMUM",
+q:"Tayamum dilakukan menggunakan...",
+options:["Air laut","Minyak wangi","Debu yang suci","Air gula"],
+answer:2,
+explanation:"Tayamum dilakukan menggunakan debu yang suci sesuai ketentuan syariat."
+},
+{
+chapter:"BAB 2 • WUDU DAN TAYAMUM",
+q:"Salah satu sebab yang membolehkan tayamum adalah...",
+options:["Tidak ingin menggunakan air","Tidak tersedia air atau ada uzur syar'i","Ingin mempercepat semua ibadah","Sedang merasa haus"],
+answer:1,
+explanation:"Tayamum diperbolehkan ketika tidak ada air atau terdapat alasan syar'i yang membolehkan."
+},
+
+/* BAB 3 - SALAT FARDU */
+
+{
+chapter:"BAB 3 • SALAT FARDU",
+q:"Berapa jumlah salat fardu dalam sehari semalam?",
+options:["Tiga waktu","Empat waktu","Lima waktu","Enam waktu"],
+answer:2,
+explanation:"Salat fardu terdiri dari lima waktu, yaitu Subuh, Zuhur, Asar, Magrib, dan Isya."
+},
+{
+chapter:"BAB 3 • SALAT FARDU",
+q:"Berapa jumlah rakaat salat Subuh?",
+options:["Dua rakaat","Tiga rakaat","Empat rakaat","Lima rakaat"],
+answer:0,
+explanation:"Salat Subuh terdiri dari dua rakaat."
+},
+{
+chapter:"BAB 3 • SALAT FARDU",
+q:"Salat Magrib memiliki jumlah rakaat sebanyak...",
+options:["Dua rakaat","Tiga rakaat","Empat rakaat","Lima rakaat"],
+answer:1,
+explanation:"Salat Magrib terdiri dari tiga rakaat."
+},
+{
+chapter:"BAB 3 • SALAT FARDU",
+q:"Menghadap ke arah mana seorang muslim ketika melaksanakan salat?",
+options:["Matahari terbit","Gunung","Kiblat","Utara selalu"],
+answer:2,
+explanation:"Menghadap kiblat merupakan salah satu syarat sah salat."
+},
+{
+chapter:"BAB 3 • SALAT FARDU",
+q:"Gerakan membungkukkan badan dengan kedua tangan memegang lutut disebut...",
+options:["Sujud","Rukuk","Iktidal","Salam"],
+answer:1,
+explanation:"Rukuk adalah gerakan membungkukkan badan dalam salat dengan posisi yang ditentukan."
+},
+
+/* BAB 4 - PUASA */
+
+{
+chapter:"BAB 4 • PUASA",
+q:"Puasa Ramadan hukumnya...",
+options:["Sunah","Mubah","Wajib","Makruh"],
+answer:2,
+explanation:"Puasa Ramadan merupakan kewajiban bagi muslim yang memenuhi syarat."
+},
+{
+chapter:"BAB 4 • PUASA",
+q:"Puasa dilaksanakan sejak...",
+options:["Terbit fajar hingga terbenam matahari","Terbit matahari hingga tengah malam","Tengah malam hingga pagi","Waktu Zuhur hingga Isya"],
+answer:0,
+explanation:"Puasa dimulai sejak terbit fajar hingga terbenam matahari."
+},
+{
+chapter:"BAB 4 • PUASA",
+q:"Salah satu hal yang membatalkan puasa jika dilakukan dengan sengaja adalah...",
+options:["Tidur siang","Makan dan minum","Membaca Al-Qur'an","Bersedekah"],
+answer:1,
+explanation:"Makan dan minum dengan sengaja membatalkan puasa."
+},
+{
+chapter:"BAB 4 • PUASA",
+q:"Bulan yang diwajibkan untuk berpuasa bagi umat Islam adalah...",
+options:["Muharam","Rajab","Ramadan","Syawal"],
+answer:2,
+explanation:"Puasa wajib dilaksanakan pada bulan Ramadan."
+},
+{
+chapter:"BAB 4 • PUASA",
+q:"Salah satu hikmah melaksanakan puasa adalah...",
+options:["Melatih kesabaran dan pengendalian diri","Menghindari semua pekerjaan","Tidak perlu membantu orang lain","Mengurangi kewajiban ibadah"],
+answer:0,
+explanation:"Puasa melatih kesabaran, pengendalian diri, dan meningkatkan ketakwaan."
+},
+
+/* BAB 5 - ZAKAT */
+
+{
+chapter:"BAB 5 • ZAKAT",
+q:"Zakat merupakan salah satu dari...",
+options:["Rukun iman","Rukun Islam","Syarat salat","Sunah salat"],
+answer:1,
+explanation:"Zakat merupakan rukun Islam yang ketiga."
+},
+{
+chapter:"BAB 5 • ZAKAT",
+q:"Zakat yang wajib dikeluarkan pada bulan Ramadan disebut...",
+options:["Zakat perdagangan","Zakat pertanian","Zakat fitrah","Zakat profesi"],
+answer:2,
+explanation:"Zakat fitrah merupakan zakat yang dikeluarkan pada bulan Ramadan hingga sebelum salat Idulfitri."
+},
+{
+chapter:"BAB 5 • ZAKAT",
+q:"Zakat atas harta yang memenuhi ketentuan syariat disebut...",
+options:["Zakat mal","Zakat fitrah","Sedekah biasa","Wakaf"],
+answer:0,
+explanation:"Zakat mal adalah zakat atas harta yang memenuhi syarat dan ketentuan tertentu."
+},
+{
+chapter:"BAB 5 • ZAKAT",
+q:"Berapa jumlah golongan yang berhak menerima zakat menurut Surah At-Taubah ayat 60?",
+options:["Empat","Enam","Delapan","Sepuluh"],
+answer:2,
+explanation:"Terdapat delapan golongan penerima zakat atau asnaf."
+},
+{
+chapter:"BAB 5 • ZAKAT",
+q:"Orang yang bertugas mengelola zakat disebut...",
+options:["Musafir","Amil","Mualaf","Gharim"],
+answer:1,
+explanation:"Amil adalah petugas yang mengelola zakat."
+},
+
+/* BAB 6 - JUAL BELI */
+
+{
+chapter:"BAB 6 • JUAL BELI",
+q:"Apa pengertian jual beli dalam Islam?",
+options:["Tukar-menukar barang berdasarkan kesepakatan","Meminjam barang tanpa izin","Memberikan barang secara paksa","Mengambil barang milik orang lain"],
+answer:0,
+explanation:"Jual beli adalah kegiatan tukar-menukar barang atau sesuatu yang bernilai berdasarkan kesepakatan."
+},
+{
+chapter:"BAB 6 • JUAL BELI",
+q:"Hukum asal jual beli dalam Islam adalah...",
+options:["Haram","Boleh","Wajib","Makruh"],
+answer:1,
+explanation:"Hukum asal jual beli adalah boleh selama tidak mengandung unsur yang dilarang syariat."
+},
+{
+chapter:"BAB 6 • JUAL BELI",
+q:"Sikap yang harus diterapkan penjual dalam transaksi adalah...",
+options:["Menipu pembeli","Menyembunyikan cacat barang","Bersikap jujur","Memaksa pembeli"],
+answer:2,
+explanation:"Kejujuran merupakan prinsip penting dalam transaksi jual beli Islam."
+},
+{
+chapter:"BAB 6 • JUAL BELI",
+q:"Riba dalam transaksi Islam merupakan...",
+options:["Hal yang dianjurkan","Hal yang dilarang","Syarat sah jual beli","Bentuk sedekah"],
+answer:1,
+explanation:"Riba merupakan unsur yang dilarang dalam transaksi menurut syariat Islam."
+},
+{
+chapter:"BAB 6 • JUAL BELI",
+q:"Salah satu syarat barang yang diperjualbelikan adalah...",
+options:["Barang haram","Barang tidak jelas","Barang halal dan diketahui dengan jelas","Barang hasil penipuan"],
+answer:2,
+explanation:"Barang yang diperjualbelikan harus memenuhi ketentuan syariat, termasuk halal dan jelas."
+},
+
+/* BAB 7 - HUKUM WARIS */
+
+{
+chapter:"BAB 7 • HUKUM WARIS",
+q:"Hukum waris Islam mengatur tentang...",
+options:["Pembagian harta peninggalan orang yang meninggal","Tata cara berpuasa","Cara melaksanakan wudu","Aturan jual beli saja"],
+answer:0,
+explanation:"Hukum waris mengatur perpindahan harta peninggalan kepada ahli waris yang berhak."
+},
+{
+chapter:"BAB 7 • HUKUM WARIS",
+q:"Salah satu sumber utama hukum waris Islam adalah...",
+options:["Surah Al-Fatihah","Surah An-Nisa","Surah Al-Kafirun","Surah Al-Falaq"],
+answer:1,
+explanation:"Ketentuan waris dijelaskan antara lain dalam Surah An-Nisa ayat 11, 12, dan 176."
+},
+{
+chapter:"BAB 7 • HUKUM WARIS",
+q:"Orang yang berhak menerima harta peninggalan disebut...",
+options:["Penjual","Pembeli","Ahli waris","Amil"],
+answer:2,
+explanation:"Ahli waris adalah orang yang memiliki hak menerima harta warisan sesuai ketentuan."
+},
+{
+chapter:"BAB 7 • HUKUM WARIS",
+q:"Salah satu hubungan yang dapat menjadi sebab memperoleh warisan adalah...",
+options:["Hubungan pertemanan","Hubungan nasab","Hubungan pekerjaan","Hubungan bertetangga"],
+answer:1,
+explanation:"Hubungan nasab atau keluarga merupakan salah satu sebab memperoleh warisan."
+},
+{
+chapter:"BAB 7 • HUKUM WARIS",
+q:"Apa hikmah mempelajari hukum waris?",
+options:["Mencegah perselisihan keluarga","Membuat pembagian harta tidak jelas","Menghilangkan hak ahli waris","Menghindari tanggung jawab"],
+answer:0,
+explanation:"Hukum waris memberikan pedoman pembagian harta dan membantu mencegah perselisihan."
+},
+
+/* BAB 8 - ADAB KEHIDUPAN SEHARI-HARI */
+
+{
+chapter:"BAB 8 • ADAB KEHIDUPAN SEHARI-HARI",
+q:"Apa yang dimaksud dengan adab dalam Islam?",
+options:["Tata krama dan perilaku baik","Cara memperoleh kekayaan","Aturan perdagangan","Cara menghitung harta"],
+answer:0,
+explanation:"Adab adalah tata krama dan perilaku baik yang mencerminkan akhlak seorang muslim."
+},
+{
+chapter:"BAB 8 • ADAB KEHIDUPAN SEHARI-HARI",
+q:"Bagaimana sikap seorang anak kepada orang tua?",
+options:["Membantah setiap nasihat","Berbicara kasar","Menghormati dan berbakti","Mengabaikan orang tua"],
+answer:2,
+explanation:"Seorang muslim dianjurkan menghormati dan berbakti kepada kedua orang tua dalam kebaikan."
+},
+{
+chapter:"BAB 8 • ADAB KEHIDUPAN SEHARI-HARI",
+q:"Sikap yang baik kepada guru adalah...",
+options:["Mengabaikan pelajaran","Mendengarkan dan menghormati guru","Mengganggu saat mengajar","Tidak menghargai ilmu"],
+answer:1,
+explanation:"Menghormati guru dan mendengarkan pelajaran merupakan bentuk adab dalam menuntut ilmu."
+},
+{
+chapter:"BAB 8 • ADAB KEHIDUPAN SEHARI-HARI",
+q:"Bagaimana adab seorang muslim ketika menggunakan media sosial?",
+options:["Menyebarkan berita tanpa memeriksa","Menghina orang lain","Menyebarkan informasi yang bermanfaat dan benar","Membagikan rahasia orang lain"],
+answer:2,
+explanation:"Seorang muslim harus menjaga ucapan dan memeriksa kebenaran informasi sebelum membagikannya."
+},
+{
+chapter:"BAB 8 • ADAB KEHIDUPAN SEHARI-HARI",
+q:"Salah satu contoh akhlak terpuji dalam kehidupan sehari-hari adalah...",
+options:["Berbohong","Iri hati","Sombong","Jujur"],
+answer:3,
+explanation:"Jujur merupakan akhlak terpuji yang harus diterapkan dalam kehidupan sehari-hari."
+}
+
+];
+
+let currentQuestion = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let timeLeft = 40 * 60;
+let timerInterval;
+let quizFinished = false;
+
+const questionText = document.getElementById("questionText");
+const answerList = document.getElementById("answerList");
+const questionNumber = document.getElementById("questionNumber");
+const chapterLabel = document.getElementById("chapterLabel");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const finishBtn = document.getElementById("finishBtn");
+
+function showQuestion() {
+    const q = questions[currentQuestion];
+
+    questionText.textContent = q.q;
+    questionNumber.textContent = `SOAL ${currentQuestion + 1} DARI ${questions.length}`;
+    chapterLabel.textContent = q.chapter;
+
+    answerList.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+        const selected = userAnswers[currentQuestion] === index;
+
+        const label = document.createElement("label");
+        label.className = "answer-option" + (selected ? " selected" : "");
+
+        label.innerHTML = `
+            <span class="answer-letter">${String.fromCharCode(65 + index)}</span>
+            <span>${option}</span>
+            <input type="radio" name="answer" value="${index}" ${selected ? "checked" : ""}>
+        `;
+
+        label.addEventListener("click", function() {
+            if (quizFinished) return;
+
+            userAnswers[currentQuestion] = index;
+            showQuestion();
+        });
+
+        answerList.appendChild(label);
+    });
+
+    prevBtn.disabled = currentQuestion === 0;
+
+    nextBtn.style.display =
+        currentQuestion === questions.length - 1 ? "none" : "inline-block";
+
+    finishBtn.style.display =
+        currentQuestion === questions.length - 1 ? "inline-block" : "none";
+
+    updateProgress();
+    createQuestionNavigation();
+}
+
+function updateProgress() {
+    const answered = userAnswers.filter(a => a !== null).length;
+    const percent = Math.round(answered / questions.length * 100);
+
+    document.getElementById("answeredCount").textContent =
+        answered + "/" + questions.length;
+
+    document.getElementById("progressPercent").textContent =
+        percent + "%";
+
+    document.getElementById("progressFill").style.width =
+        percent + "%";
+}
+
+function createQuestionNavigation() {
+    const container = document.getElementById("questionNavigation");
+    container.innerHTML = "";
+
+    questions.forEach((q, index) => {
+        const button = document.createElement("button");
+
+        button.className = "question-dot";
+
+        if (index === currentQuestion) {
+            button.classList.add("active");
+        }
+
+        if (userAnswers[index] !== null) {
+            button.classList.add("answered");
+        }
+
+        button.textContent = index + 1;
+
+        button.addEventListener("click", function() {
+            currentQuestion = index;
+            showQuestion();
+        });
+
+        container.appendChild(button);
+    });
+}
+
+function nextQuestion() {
+    if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        showQuestion();
+    }
+}
+
+function previousQuestion() {
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion();
+    }
+}
+
+function startTimer() {
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(function() {
+        if (quizFinished) {
+            clearInterval(timerInterval);
+            return;
+        }
+
+        timeLeft--;
+
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+
+        const timer = document.getElementById("timer");
+
+        timer.textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        if (timeLeft <= 300) {
+            timer.classList.add("timer-warning");
+        }
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            finishQuiz();
+        }
+    }, 1000);
+}
+
+function finishQuiz() {
+    if (quizFinished) return;
+
+    const unanswered = userAnswers.filter(a => a === null).length;
+
+    if (unanswered > 0 && timeLeft > 0) {
+        const confirmFinish = confirm(
+            `Masih ada ${unanswered} soal yang belum dijawab. Apakah kamu yakin ingin menyelesaikan kuis?`
+        );
+
+        if (!confirmFinish) return;
+    }
+
+    quizFinished = true;
+    clearInterval(timerInterval);
+
+    let correct = 0;
+    let wrong = 0;
+    let empty = 0;
+
+    questions.forEach((q, index) => {
+        if (userAnswers[index] === null) {
+            empty++;
+        } else if (userAnswers[index] === q.answer) {
+            correct++;
+        } else {
+            wrong++;
+        }
+    });
+
+    const score = Math.round(correct / questions.length * 100);
+
+    document.getElementById("finalScore").textContent = score;
+
+    document.getElementById("correctCount").textContent = correct;
+    document.getElementById("wrongCount").textContent = wrong;
+    document.getElementById("emptyCount").textContent = empty;
+
+    let title = "";
+    let message = "";
+
+    if (score >= 90) {
+        title = "Luar Biasa!";
+        message = "Pemahamanmu terhadap materi Fiqih sangat baik. Pertahankan prestasimu!";
+    } else if (score >= 75) {
+        title = "Bagus Sekali!";
+        message = "Kamu sudah memahami sebagian besar materi Fiqih. Terus tingkatkan kemampuanmu!";
+    } else if (score >= 60) {
+        title = "Cukup Baik!";
+        message = "Kamu sudah memiliki pemahaman dasar. Pelajari kembali materi yang belum dikuasai.";
+    } else {
+        title = "Tetap Semangat!";
+        message = "Jangan menyerah. Baca kembali materi pembelajaran dan coba kerjakan kuis sekali lagi.";
+    }
+
+    document.getElementById("resultTitle").textContent = title;
+    document.getElementById("resultMessage").textContent = message;
+
+    document.getElementById("quizArea").style.display = "none";
+    document.getElementById("resultArea").style.display = "block";
+
+    createReview();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function createReview() {
+    const reviewList = document.getElementById("reviewList");
+    reviewList.innerHTML = "";
+
+    questions.forEach((q, index) => {
+        const userAnswer = userAnswers[index];
+        const correctAnswer = q.answer;
+
+        const item = document.createElement("div");
+        item.className = "review-item";
+
+        let status = "";
+        let answerText = "";
+
+        if (userAnswer === null) {
+            status = `<p class="wrong-text">Belum dijawab</p>`;
+            answerText = "Tidak ada jawaban";
+        } else if (userAnswer === correctAnswer) {
+            status = `<p class="correct-text">Jawaban kamu benar</p>`;
+            answerText = q.options[userAnswer];
+        } else {
+            status = `<p class="wrong-text">Jawaban kamu belum tepat</p>`;
+            answerText = q.options[userAnswer];
+        }
+
+        item.innerHTML = `
+            <h4>Soal ${index + 1}. ${q.q}</h4>
+            ${status}
+            <p>Jawaban kamu: ${answerText}</p>
+            <p class="correct-text">Jawaban benar: ${q.options[correctAnswer]}</p>
+            <p><b>Pembahasan:</b> ${q.explanation}</p>
+        `;
+
+        reviewList.appendChild(item);
+    });
+}
+
+function restartQuiz() {
+    const confirmRestart = confirm("Apakah kamu ingin mengulang kuis dari awal?");
+
+    if (!confirmRestart) return;
+
+    currentQuestion = 0;
+    userAnswers = new Array(questions.length).fill(null);
+    timeLeft = 40 * 60;
+    quizFinished = false;
+
+    document.getElementById("resultArea").style.display = "none";
+    document.getElementById("quizArea").style.display = "block";
+
+    document.getElementById("timer").textContent = "40:00";
+    document.getElementById("timer").classList.remove("timer-warning");
+
+    showQuestion();
+    startTimer();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+showQuestion();
+startTimer();
+
+</script>
+
+</body>
+</html>

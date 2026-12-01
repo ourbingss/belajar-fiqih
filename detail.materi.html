@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Materi | E-FIQIH</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f7f5;
+    margin: 0;
+    color: #34443d;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+}
+
+.kembali {
+    display: inline-block;
+    color: #126b50;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #126b50;
+    font-size: 30px;
+    line-height: 1.4;
+}
+
+h2 {
+    color: #126b50;
+    font-size: 21px;
+    margin-top: 28px;
+}
+
+p {
+    text-align: justify;
+    color: #555;
+}
+
+li {
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.info {
+    background: #edf8f2;
+    border-left: 4px solid #16845e;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.tombol {
+    display: inline-block;
+    background: #126b50;
+    color: white;
+    padding: 12px 22px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+@media(max-width:600px) {
+    .container {
+        margin: 12px;
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="materi.html" class="kembali">
+← Kembali ke Daftar Materi
+</a>
+
+<div id="isiMateri"></div>
+
+<a href="materi.html" class="tombol">
+Selesai Belajar
+</a>
+
+</div>
+
+<script>
+
+const materi = {
+
+thaharah: {
+judul: "Bab 1. Thaharah",
+isi: `
+<h2>1. Pengertian Thaharah</h2>
+<p>Thaharah secara bahasa berarti bersih atau suci. Dalam istilah fikih, thaharah adalah kegiatan bersuci dari hadas dan najis sesuai ketentuan syariat Islam. Thaharah merupakan salah satu syarat penting untuk melaksanakan ibadah tertentu, seperti shalat.</p>
+
+<h2>2. Tujuan Thaharah</h2>
+<p>Tujuan thaharah adalah menjaga kebersihan tubuh, pakaian dan tempat ibadah. Selain itu, thaharah mengajarkan umat Islam untuk selalu menjaga kesucian diri dan lingkungan.</p>
+
+<h2>3. Pengertian Hadas</h2>
+<p>Hadas merupakan keadaan tidak suci pada diri seseorang yang menyebabkan seseorang perlu melakukan bersuci sebelum melaksanakan ibadah tertentu.</p>
+<ul>
+<li>Hadas kecil: disucikan dengan wudhu atau tayamum jika ada uzur.</li>
+<li>Hadas besar: disucikan dengan mandi wajib atau tayamum jika memenuhi ketentuan.</li>
+</ul>
+
+<h2>4. Macam-Macam Najis</h2>
+<ul>
+<li>Najis mukhaffafah: najis ringan, contohnya air kencing bayi laki-laki yang belum berusia dua tahun dan hanya mengonsumsi ASI.</li>
+<li>Najis mutawassitah: najis sedang, seperti darah dan kotoran.</li>
+<li>Najis mughallazah: najis berat, yaitu najis anjing dan babi menurut ketentuan fikih.</li>
+</ul>
+
+<h2>5. Cara Bersuci</h2>
+<p>Bersuci dapat dilakukan menggunakan air suci dan menyucikan. Dalam keadaan tertentu, seperti tidak menemukan air atau tidak mampu menggunakan air karena alasan yang dibenarkan, seseorang dapat melakukan tayamum.</p>
+
+<h2>6. Hikmah Thaharah</h2>
+<p>Thaharah mengajarkan kedisiplinan, menjaga kesehatan, membiasakan hidup bersih dan meningkatkan kesadaran untuk beribadah kepada Allah SWT.</p>
+`
+},
+
+wudhu: {
+judul: "Bab 2. Wudhu",
+isi: `
+<h2>1. Pengertian Wudhu</h2>
+<p>Wudhu adalah cara bersuci dengan menggunakan air suci dan menyucikan untuk membasuh serta mengusap anggota tubuh tertentu sesuai ketentuan Islam. Wudhu dilakukan untuk menghilangkan hadas kecil.</p>
+
+<h2>2. Syarat Wudhu</h2>
+<ul>
+<li>Beragama Islam.</li>
+<li>Mumayyiz.</li>
+<li>Menggunakan air suci dan menyucikan.</li>
+<li>Tidak ada penghalang air pada anggota wudhu.</li>
+<li>Mengetahui tata cara wudhu.</li>
+</ul>
+
+<h2>3. Rukun Wudhu</h2>
+<ul>
+<li>Niat.</li>
+<li>Membasuh wajah.</li>
+<li>Membasuh kedua tangan sampai siku.</li>
+<li>Mengusap sebagian kepala.</li>
+<li>Membasuh kedua kaki sampai mata kaki.</li>
+<li>Tertib atau berurutan.</li>
+</ul>
+
+<h2>4. Sunnah Wudhu</h2>
+<p>Beberapa sunnah wudhu antara lain membaca basmalah, mencuci kedua telapak tangan, berkumur, membersihkan hidung, mendahulukan anggota tubuh bagian kanan dan mengulang basuhan sebanyak tiga kali.</p>
+
+<h2>5. Tata Cara Wudhu</h2>
+<p>Dimulai dengan niat, mencuci kedua telapak tangan, berkumur, membersihkan hidung, membasuh wajah, membasuh kedua tangan, mengusap kepala, membersihkan telinga dan membasuh kedua kaki sampai mata kaki secara tertib.</p>
+
+<h2>6. Hal yang Membatalkan Wudhu</h2>
+<p>Di antaranya keluar sesuatu dari qubul atau dubur, hilang akal, tidur dalam keadaan tertentu dan menyentuh kemaluan secara langsung menurut ketentuan fikih.</p>
+`
+},
+
+shalat: {
+judul: "Bab 3. Shalat",
+isi: `
+<h2>1. Pengertian Shalat</h2>
+<p>Shalat adalah ibadah kepada Allah SWT yang terdiri dari perkataan dan perbuatan tertentu, dimulai dengan takbiratul ihram dan diakhiri dengan salam.</p>
+
+<h2>2. Kedudukan Shalat</h2>
+<p>Shalat merupakan salah satu rukun Islam dan menjadi kewajiban utama bagi setiap muslim yang telah memenuhi syarat wajib shalat.</p>
+
+<h2>3. Macam Shalat Wajib</h2>
+<ul>
+<li>Subuh: 2 rakaat.</li>
+<li>Zuhur: 4 rakaat.</li>
+<li>Asar: 4 rakaat.</li>
+<li>Magrib: 3 rakaat.</li>
+<li>Isya: 4 rakaat.</li>
+</ul>
+
+<h2>4. Syarat Sah Shalat</h2>
+<ul>
+<li>Suci dari hadas kecil dan besar.</li>
+<li>Suci badan, pakaian dan tempat dari najis.</li>
+<li>Menutup aurat.</li>
+<li>Masuk waktu shalat.</li>
+<li>Menghadap kiblat.</li>
+</ul>
+
+<h2>5. Rukun Shalat</h2>
+<p>Rukun shalat meliputi niat, berdiri bagi yang mampu, takbiratul ihram, membaca Al-Fatihah, rukuk, iktidal, sujud, duduk di antara dua sujud, tuma'ninah, tahiyat akhir, membaca salawat, salam pertama dan tertib.</p>
+
+<h2>6. Hikmah Shalat</h2>
+<p>Shalat melatih kedisiplinan waktu, kesabaran, ketenangan hati, tanggung jawab dan mendekatkan diri kepada Allah SWT.</p>
+`
+},
+
+puasa: {
+judul: "Bab 4. Puasa",
+isi: `
+<h2>1. Pengertian Puasa</h2>
+<p>Puasa adalah menahan diri dari makan, minum dan segala sesuatu yang membatalkan puasa sejak terbit fajar hingga terbenam matahari disertai niat.</p>
+
+<h2>2. Jenis Puasa</h2>
+<ul>
+<li>Puasa wajib, seperti puasa Ramadan.</li>
+<li>Puasa sunnah, seperti puasa Senin dan Kamis.</li>
+<li>Puasa nazar, yaitu puasa yang diwajibkan seseorang atas dirinya karena nazar.</li>
+<li>Puasa kafarat, yaitu puasa sebagai bentuk penebusan menurut ketentuan syariat.</li>
+</ul>
+
+<h2>3. Syarat Wajib Puasa</h2>
+<p>Islam, balig, berakal dan mampu menjalankan puasa.</p>
+
+<h2>4. Rukun Puasa</h2>
+<p>Niat dan menahan diri dari segala sesuatu yang membatalkan puasa sejak terbit fajar hingga terbenam matahari.</p>
+
+<h2>5. Hal yang Membatalkan Puasa</h2>
+<ul>
+<li>Makan dan minum dengan sengaja.</li>
+<li>Muntah dengan sengaja.</li>
+<li>Berhubungan suami istri pada siang hari Ramadan.</li>
+<li>Haid dan nifas bagi perempuan.</li>
+</ul>
+
+<h2>6. Hikmah Puasa</h2>
+<p>Puasa melatih kesabaran, meningkatkan ketakwaan, menumbuhkan rasa empati kepada orang yang membutuhkan dan membiasakan hidup sederhana.</p>
+`
+},
+
+zakat: {
+judul: "Bab 5. Zakat",
+isi: `
+<h2>1. Pengertian Zakat</h2>
+<p>Zakat adalah sejumlah harta tertentu yang wajib dikeluarkan oleh seorang muslim apabila telah memenuhi syarat untuk diberikan kepada golongan yang berhak menerimanya.</p>
+
+<h2>2. Jenis Zakat</h2>
+<ul>
+<li>Zakat fitrah: zakat yang wajib ditunaikan pada bulan Ramadan hingga sebelum pelaksanaan shalat Idulfitri.</li>
+<li>Zakat mal: zakat atas harta tertentu yang memenuhi persyaratan syariat, seperti nisab dan haul untuk jenis harta yang mensyaratkannya.</li>
+</ul>
+
+<h2>3. Syarat Wajib Zakat</h2>
+<p>Syarat zakat berbeda sesuai jenisnya. Secara umum, zakat mal berkaitan dengan kepemilikan harta yang memenuhi ketentuan nisab, kepemilikan penuh dan haul apabila disyaratkan.</p>
+
+<h2>4. Delapan Golongan Penerima Zakat</h2>
+<ul>
+<li>Fakir.</li>
+<li>Miskin.</li>
+<li>Amil.</li>
+<li>Mualaf.</li>
+<li>Riqab.</li>
+<li>Gharim.</li>
+<li>Fisabilillah.</li>
+<li>Ibnu sabil.</li>
+</ul>
+
+<h2>5. Manfaat Zakat</h2>
+<p>Zakat membantu mengurangi kesenjangan sosial, membersihkan harta, membantu orang yang membutuhkan dan memperkuat persaudaraan umat Islam.</p>
+`
+},
+
+haji: {
+judul: "Bab 6. Haji dan Umrah",
+isi: `
+<h2>1. Pengertian Haji</h2>
+<p>Haji adalah mengunjungi Baitullah di Makkah untuk melaksanakan rangkaian ibadah tertentu pada waktu yang telah ditentukan dengan memenuhi syarat dan rukunnya.</p>
+
+<h2>2. Pengertian Umrah</h2>
+<p>Umrah adalah ibadah mengunjungi Baitullah dengan melaksanakan ihram, tawaf, sa'i dan tahallul. Umrah dapat dilaksanakan sepanjang tahun.</p>
+
+<h2>3. Syarat Wajib Haji</h2>
+<ul>
+<li>Islam.</li>
+<li>Balig.</li>
+<li>Berakal.</li>
+<li>Merdeka.</li>
+<li>Mampu secara fisik, finansial dan perjalanan (istitha'ah).</li>
+</ul>
+
+<h2>4. Rukun Haji</h2>
+<ul>
+<li>Ihram atau niat haji.</li>
+<li>Wukuf di Arafah.</li>
+<li>Tawaf ifadah.</li>
+<li>Sa'i.</li>
+<li>Tahallul.</li>
+<li>Tertib.</li>
+</ul>
+
+<h2>5. Wajib Haji</h2>
+<p>Di antaranya ihram dari miqat, mabit di Muzdalifah, mabit di Mina, melontar jumrah dan tawaf wada bagi yang memenuhi ketentuannya.</p>
+
+<h2>6. Hikmah Haji dan Umrah</h2>
+<p>Melatih kesabaran, kedisiplinan, persaudaraan dan meningkatkan keimanan kepada Allah SWT.</p>
+`
+},
+
+makanan: {
+judul: "Bab 7. Makanan Halal dan Haram",
+isi: `
+<h2>1. Pengertian Makanan Halal</h2>
+<p>Makanan halal adalah makanan yang diperbolehkan untuk dikonsumsi menurut ketentuan syariat Islam, baik dari jenis, bahan maupun cara memperolehnya.</p>
+
+<h2>2. Pengertian Makanan Haram</h2>
+<p>Makanan haram adalah makanan yang dilarang untuk dikonsumsi berdasarkan ketentuan syariat Islam.</p>
+
+<h2>3. Contoh Makanan Halal</h2>
+<ul>
+<li>Buah-buahan.</li>
+<li>Sayuran.</li>
+<li>Ikan.</li>
+<li>Daging hewan yang halal dan disembelih sesuai syariat.</li>
+<li>Makanan dan minuman yang tidak mengandung bahan haram.</li>
+</ul>
+
+<h2>4. Contoh Makanan Haram</h2>
+<ul>
+<li>Bangkai.</li>
+<li>Darah yang mengalir.</li>
+<li>Daging babi.</li>
+<li>Hewan yang disembelih bukan atas nama Allah.</li>
+<li>Makanan yang mengandung bahan haram.</li>
+</ul>
+
+<h2>5. Adab Makan dan Minum</h2>
+<p>Membaca basmalah, menggunakan tangan kanan, makan makanan yang halal, tidak berlebihan dan mengucapkan hamdalah setelah selesai makan.</p>
+
+<h2>6. Hikmah Mengonsumsi Makanan Halal</h2>
+<p>Menjaga kesehatan, membentuk perilaku yang baik, menjaga kebersihan dan meningkatkan ketaatan kepada Allah SWT.</p>
+`
+},
+
+muamalah: {
+judul: "Bab 8. Muamalah",
+isi: `
+<h2>1. Pengertian Muamalah</h2>
+<p>Muamalah adalah aturan Islam yang mengatur hubungan antarmanusia dalam kehidupan sosial dan ekonomi, seperti jual beli, sewa-menyewa, kerja sama dan utang piutang.</p>
+
+<h2>2. Prinsip Muamalah</h2>
+<ul>
+<li>Saling rela antara pihak yang bertransaksi.</li>
+<li>Kejujuran dan keterbukaan.</li>
+<li>Tidak merugikan pihak lain.</li>
+<li>Menghindari riba, penipuan dan gharar yang dilarang.</li>
+<li>Menjaga amanah dan tanggung jawab.</li>
+</ul>
+
+<h2>3. Pengertian Jual Beli</h2>
+<p>Jual beli adalah kegiatan pertukaran barang atau jasa dengan imbalan tertentu berdasarkan kesepakatan antara penjual dan pembeli.</p>
+
+<h2>4. Syarat Jual Beli</h2>
+<p>Para pihak harus memiliki kecakapan sesuai ketentuan fikih, terdapat kesepakatan, barang yang diperjualbelikan halal dan dapat diserahterimakan, serta harga diketahui dengan jelas.</p>
+
+<h2>5. Utang Piutang</h2>
+<p>Utang piutang merupakan kegiatan memberikan pinjaman kepada orang lain yang wajib dikembalikan sesuai kesepakatan. Islam menganjurkan agar transaksi utang piutang dilakukan secara jelas dan dicatat untuk menghindari perselisihan.</p>
+
+<h2>6. Hikmah Muamalah</h2>
+<p>Muamalah mengajarkan kejujuran, keadilan, tanggung jawab, saling membantu dan membangun hubungan sosial yang harmonis.</p>
+`
+}
+
+};
+
+const parameter = new URLSearchParams(window.location.search);
+const bab = parameter.get("bab");
+
+const isiMateri = document.getElementById("isiMateri");
+
+if (materi[bab]) {
+    document.title = materi[bab].judul + " | E-FIQIH";
+    isiMateri.innerHTML = `
+        <h1>${materi[bab].judul}</h1>
+        ${materi[bab].isi}
+        <div class="info">
+        <strong>Kesimpulan:</strong>
+        Pelajari dan pahami materi ini agar dapat menerapkan
+        ajaran Fiqih dalam kehidupan sehari-hari.
+        </div>
+    `;
+} else {
+    isiMateri.innerHTML = `
+        <h1>Materi Tidak Ditemukan</h1>
+        <p>Silakan kembali ke daftar materi dan pilih salah satu bab.</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
